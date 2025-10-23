@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>QCM Simple</title>
+</head>
+<body>
+  <h2>QCM - Questionnaire</h2>
+  <form id="qcm">
+    <!-- Question 1 -->
+    <p>1. Langages web ? (choix multiples)</p>
+    <input type="checkbox" name="q1" value="HTML"> HTML<br>
+    <input type="checkbox" name="q1" value="CSS"> CSS<br>
+    <input type="checkbox" name="q1" value="Python"> Python<br>
+
+    <!-- Question 2 -->
+    <p>2. Langage côté client ? (choix simple)</p>
+    <input type="radio" name="q2" value="JavaScript"> JavaScript<br>
+    <input type="radio" name="q2" value="PHP"> PHP<br>
+    <input type="radio" name="q2" value="Ruby"> Ruby<br>
+
+    <!-- Question 3 -->
+    <p>3. Balises HTML ? (choix multiples)</p>
+    <input type="checkbox" name="q3" value="div"> div<br>
+    <input type="checkbox" name="q3" value="span"> span<br>
+    <input type="checkbox" name="q3" value="loop"> loop<br>
+
+    <!-- Question 4 -->
+    <p>4. Balise pour lien ? (choix simple)</p>
+    <input type="radio" name="q4" value="a"> a<br>
+    <input type="radio" name="q4" value="link"> link<br>
+    <input type="radio" name="q4" value="href"> href<br>
+
+    <!-- Question 5 -->
+    <p>5. Frameworks JS ? (choix multiples)</p>
+    <input type="checkbox" name="q5" value="React"> React<br>
+    <input type="checkbox" name="q5" value="Vue"> Vue<br>
+    <input type="checkbox" name="q5" value="Laravel"> Laravel<br><br>
+
+    <button type="button" onclick="initialiser()">Initialiser</button>
+    <button type="button" onclick="corrige()">Corrigé</button>
+    <button type="button" onclick="resultat()">Résultat</button>
+  </form>
+
+  <script>
+    function initialiser() {
+      document.getElementById("qcm").reset();
+    }
+
+    function corrige() {
+      let win = window.open("", "", "width=400,height=400");
+      win.document.write("<h3>Corrigé :</h3>");
+      win.document.write("<p>1. HTML, CSS</p>");
+      win.document.write("<p>2. JavaScript</p>");
+      win.document.write("<p>3. div, span</p>");
+      win.document.write("<p>4. a</p>");
+      win.document.write("<p>5. React, Vue</p>");
+    }
+
+    function resultat() {
+      let score = 0;
+
+      // Q1
+      let q1 = document.querySelectorAll('input[name="q1"]:checked');
+      let rep1 = Array.from(q1).map(x => x.value);
+      if (rep1.includes("HTML") && rep1.includes("CSS") && rep1.length === 2) score++;
+
+      // Q2
+      let q2 = document.querySelector('input[name="q2"]:checked');
+      if (q2 && q2.value === "JavaScript") score++;
+
+      // Q3
+      let q3 = document.querySelectorAll('input[name="q3"]:checked');
+      let rep3 = Array.from(q3).map(x => x.value);
+      if (rep3.includes("div") && rep3.includes("span") && rep3.length === 2) score++;
+
+      // Q4
+      let q4 = document.querySelector('input[name="q4"]:checked');
+      if (q4 && q4.value === "a") score++;
+
+      // Q5
+      let q5 = document.querySelectorAll('input[name="q5"]:checked');
+      let rep5 = Array.from(q5).map(x => x.value);
+      if (rep5.includes("React") && rep5.includes("Vue") && rep5.length === 2) score++;
+
+      let win = window.open("", "", "width=300,height=200");
+      win.document.write("<h3>Résultat :</h3>");
+      win.document.write("<p>Score : " + score + " / 5</p>");
+    }
+  </script>
+</body>
+</html>
